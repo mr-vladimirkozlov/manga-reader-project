@@ -1,13 +1,15 @@
 import Icon from '@/components/ui/icon';
-import { titles } from '@/data/titles';
-
-const rows = [...titles, ...titles, ...titles, titles[0], titles[1]].map((t, i) => ({
-  ...t,
-  rank: i + 1,
-  reads: (Math.round((980 - i * 47) * 10) / 10),
-}));
+import { useSiteData } from '@/context/SiteDataContext';
 
 const Tops = () => {
+  const { titles } = useSiteData();
+  const source = titles.length >= 5 ? titles : [...titles, ...titles, ...titles, titles[0], titles[1]];
+  const rows = source.slice(0, 12).map((t, i) => ({
+    ...t,
+    rank: i + 1,
+    reads: (Math.round((980 - i * 47) * 10) / 10),
+  }));
+
   return (
     <section id="tops" className="border-t border-border/60 py-16 md:py-24">
       <div className="container">

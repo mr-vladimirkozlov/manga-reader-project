@@ -1,0 +1,46 @@
+{
+  "tests": [
+    {
+      "name": "OPTIONS CORS",
+      "method": "OPTIONS",
+      "path": "/",
+      "expectedStatus": 200
+    },
+    {
+      "name": "Публичные данные каталога",
+      "method": "POST",
+      "path": "/",
+      "body": {"action": "public"},
+      "expectedStatus": 200,
+      "expectedBody": {"site_name": "string"},
+      "bodyMatcher": "partial"
+    },
+    {
+      "name": "Вход с неверным паролем",
+      "method": "POST",
+      "path": "/",
+      "body": {"action": "login", "password": "wrong_pass_xxx"},
+      "expectedStatus": 401,
+      "expectedBody": {"error": "invalid_password"},
+      "bodyMatcher": "partial"
+    },
+    {
+      "name": "Вход с верным паролем",
+      "method": "POST",
+      "path": "/",
+      "body": {"action": "login", "password": "admin123"},
+      "expectedStatus": 200,
+      "expectedBody": {"token": "string"},
+      "bodyMatcher": "partial"
+    },
+    {
+      "name": "Обзор без токена возвращает 401",
+      "method": "POST",
+      "path": "/",
+      "body": {"action": "overview"},
+      "expectedStatus": 401,
+      "expectedBody": {"error": "unauthorized"},
+      "bodyMatcher": "partial"
+    }
+  ]
+}

@@ -1,5 +1,13 @@
 import { useState } from 'react';
 import Icon from '@/components/ui/icon';
+import { useAuth } from '@/context/AuthContext';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 const nav = [
   { label: 'Главная', href: '#home' },
@@ -18,6 +26,7 @@ interface HeaderProps {
 
 const Header = ({ dark, onToggleTheme }: HeaderProps) => {
   const [open, setOpen] = useState(false);
+  const { user, openAuth, logout } = useAuth();
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
@@ -43,9 +52,34 @@ const Header = ({ dark, onToggleTheme }: HeaderProps) => {
           >
             <Icon name={dark ? 'Sun' : 'Moon'} size={17} />
           </button>
-          <a href="#profile" className="hidden sm:inline-flex h-9 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:opacity-90 transition-opacity">
-            Войти
-          </a>
+          {user ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button className="flex h-9 items-center gap-2 rounded-md border border-border pl-1 pr-3 hover:bg-secondary transition-colors">
+                  {user.avatar_url ? (
+                    <img src={user.avatar_url} alt="" className="h-7 w-7 rounded-md object-cover" />
+                  ) : (
+                    <span className="grid h-7 w-7 place-items-center rounded-md bg-primary text-primary-foreground text-sm font-medium">
+                      {user.username.charAt(0).toUpperCase()}
+                    </span>
+                  )}
+                  <span className="hidden max-w-[100px] truncate text-sm font-medium sm:inline">{user.username}</span>
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                <DropdownMenuItem asChild><a href="#profile"><Icon name="User" size={15} className="mr-2" />Профиль</a></DropdownMenuItem>
+                <DropdownMenuItem asChild><a href="#library"><Icon name="Library" size={15} className="mr-2" />Библиотека</a></DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={() => logout()} className="text-destructive focus:text-destructive">
+                  <Icon name="LogOut" size={15} className="mr-2" />Выйти
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <button onClick={openAuth} className="hidden sm:inline-flex h-9 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:opacity-90 transition-opacity">
+              Войти
+            </button>
+          )}
           <button
             onClick={() => setOpen(!open)}
             aria-label="Меню"
@@ -69,6 +103,14 @@ const Header = ({ dark, onToggleTheme }: HeaderProps) => {
                 {item.label}
               </a>
             ))}
+            {!user && (
+              <button
+                onClick={() => { setOpen(false); openAuth(); }}
+                className="mt-2 inline-flex h-10 items-center justify-center rounded-md bg-primary text-sm font-medium text-primary-foreground"
+              >
+                Войти
+              </button>
+            )}
           </div>
         </nav>
       )}

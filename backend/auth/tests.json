@@ -1,0 +1,36 @@
+{
+  "tests": [
+    {
+      "name": "OPTIONS CORS",
+      "method": "OPTIONS",
+      "path": "/",
+      "expectedStatus": 200
+    },
+    {
+      "name": "GET без токена возвращает 401",
+      "method": "GET",
+      "path": "/",
+      "expectedStatus": 401,
+      "expectedBody": {"error": "string"},
+      "bodyMatcher": "partial"
+    },
+    {
+      "name": "Вход с неверным паролем",
+      "method": "POST",
+      "path": "/",
+      "body": {"action": "login", "email": "nobody_xyz@example.com", "password": "wrongpass"},
+      "expectedStatus": 401,
+      "expectedBody": {"error": "invalid_credentials"},
+      "bodyMatcher": "partial"
+    },
+    {
+      "name": "Регистрация с некорректным email",
+      "method": "POST",
+      "path": "/",
+      "body": {"action": "register", "email": "notanemail", "password": "secret123"},
+      "expectedStatus": 400,
+      "expectedBody": {"error": "invalid_email"},
+      "bodyMatcher": "partial"
+    }
+  ]
+}

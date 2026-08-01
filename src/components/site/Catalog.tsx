@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import TitleCard from './TitleCard';
-import { titles } from '@/data/titles';
+import { useSiteData } from '@/context/SiteDataContext';
 
 const filters = ['Все', 'Ранобэ', 'Манга', 'Манхва'] as const;
 
 const Catalog = () => {
+  const { titles } = useSiteData();
   const [active, setActive] = useState<(typeof filters)[number]>('Все');
-  const list = [...titles, ...titles, ...titles].map((t, i) => ({ ...t, id: t.id + i * 100 }));
+  const base = titles.length >= 5 ? titles : [...titles, ...titles, ...titles];
+  const list = base.map((t, i) => ({ ...t, id: t.id + i * 1000 }));
   const shown = active === 'Все' ? list : list.filter((t) => t.type === active);
 
   return (

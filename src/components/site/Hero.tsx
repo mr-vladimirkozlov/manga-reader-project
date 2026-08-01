@@ -1,7 +1,8 @@
 import Icon from '@/components/ui/icon';
-import { titles } from '@/data/titles';
+import { useSiteData } from '@/context/SiteDataContext';
 
 const Hero = () => {
+  const { titles } = useSiteData();
   const featured = titles[0];
 
   return (
